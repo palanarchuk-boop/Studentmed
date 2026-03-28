@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedFlash | Паламарчук Олександра</title>
+    <style>
+        /* Основні стилі */
+        body { font-family: 'Segoe UI', Roboto, sans-serif; margin: 0; background-color: #f4f7f9; color: #2c3e50; }
+        header { background: linear-gradient(135deg, #007BFF 0%, #0056b3 100%); color: white; padding: 3rem 1rem; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .author-info { background: rgba(255, 255, 255, 0.2); display: inline-block; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; margin-top: 10px; border: 1px solid rgba(255, 255, 255, 0.4); }
+        .container { max-width: 1100px; margin: -30px auto 2rem; padding: 0 20px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 2rem; }
+        .card { background: white; padding: 2.5rem 1.5rem; border-radius: 20px; text-align: center; transition: all 0.3s ease; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.05); position: relative; border-top: 5px solid #007BFF; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .icon { font-size: 3.5rem; display: block; margin-bottom: 15px; }
+
+        /* Стилі для спливаючого вікна (Modal) */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); backdrop-filter: blur(5px); }
+        .modal-content { background-color: white; margin: 10% auto; padding: 30px; border-radius: 20px; width: 80%; max-width: 600px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); position: relative; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from {transform: translateY(-50px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
+        .close { position: absolute; right: 20px; top: 15px; font-size: 28px; font-weight: bold; cursor: pointer; color: #999; }
+        .close:hover { color: #ff0000; }
+        
+        footer { text-align: center; padding: 2rem; background: #2c3e50; color: #ecf0f1; margin-top: 4rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Цифрова платформа MedFlash 🩺</h1>
+    <div class="author-info">Створила: <strong>Паламарчук Олександра</strong> | група 2-Б сс(9)</div>
+</header>
+
+<div class="container">
+    <div class="grid">
+        <div class="card" onclick="openModal('pharm')">
+            <span class="icon">💊</span>
+            <h3>Фармакологія</h3>
+            <p>Натисніть, щоб переглянути конспект</p>
+        </div>
+
+        <div class="card" onclick="openModal('gen')">
+            <span class="icon">🧬</span>
+            <h3>Генетика</h3>
+            <p>Натисніть, щоб переглянути конспект</p>
+        </div>
+
+        <div class="card" onclick="openModal('anat')">
+            <span class="icon">🫀</span>
+            <h3>Анатомія</h3>
+            <p>Натисніть, щоб переглянути конспект</p>
+        </div>
+
+        <div class="card" onclick="openModal('stat')">
+            <span class="icon">📈</span>
+            <h3>Статистика</h3>
+            <p>Натисніть, щоб переглянути конспект</p>
+        </div>
+    </div>
+</div>
+
+<div id="myModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle" style="color:#007BFF;"></h2>
+        <div id="modalText" style="line-height: 1.6; font-size: 1.1rem;"></div>
+    </div>
+</div>
+
+<script>
+    const content = {
+        'pharm': {
+            title: 'Конспект: Фармакологія',
+            text: '<b>Класифікація ЛЗ:</b><br>1. Антибіотики (пеніциліни, цефалоспорини).<br>2. Анальгетики (НПЗЗ, наркотичні).<br>3. Серцево-судинні засоби.<br><br><i>Важливо: Завжди перевіряйте термін придатності та дозування за протоколом МОЗ!</i>'
+        },
+        'gen': {
+            title: 'Конспект: Генетика',
+            text: '<b>Основні теми:</b><br>• Закони Менделя.<br>• Хромосомні мутації (Синдром Дауна, Клайнфельтера).<br>• Каріотипування.<br><br><i>Генетика — це фундамент сучасної медицини.</i>'
+        },
+        'anat': {
+            title: 'Конспект: Анатомія',
+            text: '<b>Системи органів:</b><br>• Серцево-судинна (будова серця, кола кровообігу).<br>• Опорно-рухова (кістки скелета).<br>• Видільна система (будова нефрону).<br><br><i>Анатомія — це мова медицини.</i>'
+        },
+        'stat': {
+            title: 'Конспект: Статистика',
+            text: '<b>Санітарний аудит:</b><br>• Розрахунок площі на одного пацієнта.<br>• Коефіцієнт природного освітлення (КПО).<br>• Норми повітрообміну в кабінетах.<br><br><i>Точні дані — запорука здоров’я.</i>'
+        }
+    };
+
+    function openModal(id) {
+        document.getElementById('modalTitle').innerHTML = content[id].title;
+        document.getElementById('modalText').innerHTML = content[id].text;
+        document.getElementById('myModal').style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById('myModal').style.display = "none";
+    }
+
+    // Закриття при кліку поза вікном
+    window.onclick = function(event) {
+        if (event.target == document.getElementById('myModal')) {
+            closeModal();
+        }
+    }
+</script>
+
+<footer>
+    <p>Розробник: <b>Паламарчук Олександра</b> | 2-Б сс(9)</p>
+</footer>
+
+</body>
+</html>
